@@ -67,11 +67,11 @@ jobs:
           cp -r src/data/i18n/* public/i18n/
           cp src/data/skill_icons.json src/data/dot_skill_ids.json public/data/
           cp src/data/skill_icons.json src/data/dot_skill_ids.json public/src/data/
-      - name: Build
+      - name: Build OFFLINE
         shell: bash
         run: |
           npm ci
-          npx tauri build --bundles msi
+          npx tauri build --bundles msi -- --no-default-features --features desktop
           npm run rename-msi
           ls -la src-tauri/target/release/bundle/msi/
       # The same check a release made by hand had (release-publish-process):
